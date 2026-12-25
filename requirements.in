@@ -1,0 +1,32 @@
+# Data processing
+pandas
+numpy
+pyarrow
+Faker
+
+# Database connectivity
+SQLAlchemy
+psycopg[binary]
+
+# Environment management
+python-dotenv
+
+# API integration
+requests
+
+# Data visualization
+matplotlib
+seaborn
+plotly
+
+# Excel integration
+openpyxl
+
+# Statistics and machine learning
+scipy
+statsmodels
+scikit-learn
+
+# Development and testing
+ipykernel
+pytest

@@ -1,0 +1,102 @@
+# ==========================================
+# Python environments
+# ==========================================
+
+.venv/
+venv/
+env/
+
+# ==========================================
+# Python cache
+# ==========================================
+
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ==========================================
+# Environment variables and credentials
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+*.pem
+*.key
+*.p12
+*credentials*.json
+*service_account*.json
+*service-account*.json
+client_secret*.json
+
+.streamlit/secrets.toml
+
+# ==========================================
+# Generated datasets
+# ==========================================
+
+data/raw/
+data/reference/
+data/external/
+data/synthetic/
+data/processed/
+data/quarantine/
+
+# ==========================================
+# Machine learning artifacts
+# ==========================================
+
+models/
+*.joblib
+*.pkl
+*.onnx
+
+# ==========================================
+# Generated reports and logs
+# ==========================================
+
+reports/
+logs/
+*.log
+
+# ==========================================
+# Jupyter Notebook
+# ==========================================
+
+.ipynb_checkpoints/
+
+# ==========================================
+# Testing
+# ==========================================
+
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ==========================================
+# IDE and operating system
+# ==========================================
+
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==========================================
+# Database backups
+# ==========================================
+
+*.backup
+*.dump
+*.sqlite
+*.sqlite3
+
+# ==========================================
+# Temporary files
+# ==========================================
+
+*.tmp
+*.temp
+~$*
