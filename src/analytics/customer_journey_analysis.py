@@ -280,7 +280,7 @@ def calculate_funnel(data):
             )
         })
 
-    return pd.DataFrame(rows).round(4)
+    return pd.DataFrame(rows)
 
 # Device and channel segmentation
 
@@ -363,7 +363,7 @@ def calculate_segment_performance(data, segment):
         / result["sessions"]
     )
 
-    return result.round(4)
+    return result
 
 # Sales-cycle analysis
 
