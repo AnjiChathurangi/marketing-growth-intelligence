@@ -997,9 +997,11 @@ def plot_retention_heatmap(matrix):
 
     fig, ax = plt.subplots(figsize=(18, 12))
 
-    cmap = plt.get_cmap("YlGnBu").copy()
+    cmap = plt.get_cmap("YlGnBu").with_extremes(
 
-    cmap.set_bad("#F1F5F9")
+        bad="#F1F5F9"
+
+    )
 
     image = ax.imshow(
 
@@ -1226,11 +1228,13 @@ def main():
 
     for name, frame in reports.items():
 
-        frame.round(4).to_csv(
+        frame.to_csv(
 
             REPORT_DIR / f"{name}.csv",
 
-            index=False
+            index=False,
+
+            float_format="%.4f"
         )
 
     plot_recurring_revenue(monthly)
@@ -1377,4 +1381,3 @@ def main():
 if __name__ == "__main__":
 
     main()
-    
