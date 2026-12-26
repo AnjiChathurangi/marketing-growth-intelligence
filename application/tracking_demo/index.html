@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>IM Cloud Technologies</title>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f6;
+            color: #25344a;
+            margin: 0;
+            padding: 40px 20px;
+        }
+
+        main {
+            max-width: 680px;
+            margin: auto;
+            background: white;
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px #25344a15;
+        }
+
+        h1 {
+            color: #155e75;
+        }
+
+        button, select {
+            padding: 12px;
+            border-radius: 7px;
+            margin: 6px 0;
+            font-size: 15px;
+        }
+
+        button {
+            background: #155e75;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0e7490;
+        }
+
+        pre {
+            background: #182638;
+            color: #d8eee7;
+            padding: 16px;
+            border-radius: 10px;
+            overflow: auto;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <main>
+
+        <h1>IM Cloud Technologies</h1>
+
+        <p>Explore our technology services.</p>
+
+        <label for="service">Select a service</label>
+
+        <br>
+
+        <select id="service">
+
+            <option value="ai_consulting">
+                AI Consulting
+            </option>
+
+            <option value="cloud_migration">
+                Cloud Migration
+            </option>
+
+            <option value="data_engineering">
+                Data Engineering
+            </option>
+
+            <option value="business_intelligence">
+                Business Intelligence
+            </option>
+
+        </select>
+
+        <br><br>
+
+        <button onclick="viewService()">
+            View Service
+        </button>
+
+        <button onclick="requestDemo()">
+            Request Demo
+        </button>
+
+        <button onclick="submitEnquiry()">
+            Simulate Successful Enquiry
+        </button>
+
+        <h3>Event Tracking Monitor</h3>
+
+        <p id="event-count">Events recorded: 0</p>
+
+        <pre id="output">No events recorded.</pre>
+
+    </main>
+
+    <script>
+
+        window.dataLayer = window.dataLayer || [];
+
+        const recordedEvents = [];
+
+        function getService() {
+
+            return document.getElementById(
+                "service"
+            ).value;
+
+        }
+
+        function trackEvent(eventName) {
+
+            const eventData = {
+
+                event: eventName,
+
+                service_name: getService(),
+
+                page_name: "service_page",
+
+                timestamp: new Date().toISOString()
+
+            };
+
+            window.dataLayer.push(eventData);
+
+            recordedEvents.push(eventData);
+
+            document.getElementById(
+                "output"
+            ).textContent = JSON.stringify(
+                recordedEvents,
+                null,
+                2
+            );
+
+            document.getElementById(
+                "event-count"
+            ).textContent =
+                "Events recorded: " + recordedEvents.length;
+
+            console.log(eventData);
+
+        }
+
+        function viewService() {
+
+            trackEvent("view_service");
+
+        }
+
+        function requestDemo() {
+
+            trackEvent("request_demo");
+
+        }
+
+        function submitEnquiry() {
+
+            trackEvent("generate_lead");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
