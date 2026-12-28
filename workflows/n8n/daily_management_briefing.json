@@ -1,0 +1,144 @@
+{
+  "name": "IM Cloud - Daily Management Briefing",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "76299591-d6e3-4f8d-807a-78ec27840eb1",
+      "name": "Manual test"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 8 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        200
+      ],
+      "id": "3655921c-1cd8-402a-a2a1-f70f36e5818b",
+      "name": "Daily at 08:00"
+    },
+    {
+      "parameters": {
+        "url": "http://127.0.0.1:8000/health",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        260,
+        100
+      ],
+      "id": "88d57dda-4c07-487e-80e6-cf5c415bf27b",
+      "name": "Check API health"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8000/api/v1/briefings",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-IMCloud-Client",
+              "value": "n8n"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        520,
+        100
+      ],
+      "id": "f5f692d2-a2f4-43ac-bfef-dc71053098bd",
+      "name": "Generate management briefing"
+    },
+    {
+      "parameters": {
+        "jsCode": "const result = $input.first().json;\nif (result.status !== 'created' || !result.report_path) {\n  throw new Error('The reporting API did not confirm creation.');\n}\nreturn [{ json: {\n  workflow: 'IM Cloud Daily Management Briefing',\n  status: result.requires_review ? 'REVIEW_REQUIRED' : 'COMPLETED',\n  report_path: result.report_path,\n  generated_at_utc: result.generated_at_utc,\n  historical_monthly_alerts: result.monthly_alerts,\n  recorded_budget_violations: result.budget_violation_count,\n  pending_high_priority_leads: result.high_priority_leads,\n  recommended_review: result.review_items,\n  message: 'Local JSON report created. Human review before action.'\n}}];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        790,
+        100
+      ],
+      "id": "8c468076-d371-4b8d-be09-2480a3b3bf24",
+      "name": "Review summary"
+    }
+  ],
+  "connections": {
+    "Manual test": {
+      "main": [
+        [
+          {
+            "node": "Check API health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Daily at 08:00": {
+      "main": [
+        [
+          {
+            "node": "Check API health",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check API health": {
+      "main": [
+        [
+          {
+            "node": "Generate management briefing",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Generate management briefing": {
+      "main": [
+        [
+          {
+            "node": "Review summary",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Colombo"
+  },
+  "pinData": {},
+  "tags": []
+}

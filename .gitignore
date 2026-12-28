@@ -100,3 +100,7 @@ desktop.ini
 *.tmp
 *.temp
 ~$*
+
+# Power BI backups and local cache
+*_Backup.pbix
+**/.pbi/

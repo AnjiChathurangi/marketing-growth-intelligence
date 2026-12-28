@@ -64,3 +64,8 @@ tzdata==2026.6
 urllib3==2.8.1
 wcwidth==0.9.6
 wrapt==2.5.2
+streamlit>=1.51,<2
+plotly>=6,<8
+fastapi==0.169.0
+uvicorn==0.58.0
+httpx==0.29.0
